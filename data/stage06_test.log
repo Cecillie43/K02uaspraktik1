@@ -1,0 +1,52 @@
+PASS - daya COST: min mendapat 100
+PASS - daya COST: max mendapat 0
+PASS - daya COST: tengah 50
+PASS - durasi COST: min 100
+PASS - durasi COST: max 0
+PASS - durasi COST: tengah 50
+PASS - frekuensi COST: min 100
+PASS - frekuensi COST: max 0
+PASS - frekuensi COST: tengah 50
+PASS - daya max==min: 50 + flag
+PASS - durasi max==min: 50 + flag
+PASS - frekuensi max==min: 50 + flag
+PASS - benefit: tengah 50
+PASS - urgency: max 100 (seperti benefit)
+PASS - agregasi M1: contoh manual 62.0
+PASS - agregasi M1: bobot total 100%
+PASS - agregasi M1: presisi internal terjaga
+PASS - M1 dataset kecil: 3 VALID
+PASS - M1 A (min): indikator 100
+PASS - M1 A: agregasi 100
+PASS - M1 B (max): indikator 0
+PASS - M1 B: agregasi 0
+PASS - M1 C (tengah): indikator 50
+PASS - M1 C: agregasi 50
+INFO M1 manual: A.M1=100.000000 B.M1=0.000000 C.M1=50.000000
+PASS - max==min: semua indikator 50
+PASS - max==min: M1=50 untuk semua
+PASS - max==min: ada catatan
+PASS - kosong: validCount 0
+PASS - campuran: 1 valid, 1 incomplete, 1 invalid
+PASS - campuran: X DATA_INCOMPLETE
+PASS - campuran: Y INVALID
+PASS - campuran: Z VALID dihitung (sendirian => 50)
+PASS - campuran: X tidak diberi skor M1 (NaN)
+PASS - campuran: Y tidak diberi skor M1 (NaN)
+PASS - kategori: batas 80 => Sangat Baik
+PASS - kategori: 79.99 => Baik
+PASS - kategori: batas 65 => Baik
+PASS - kategori: 64.99 => Cukup
+PASS - kategori: batas 50 => Cukup
+PASS - kategori: 49.99 => Perlu Optimalisasi
+PASS - dataset aktual: 30 termuat
+PASS - dataset aktual: 30 VALID
+PASS - dataset ID30: daya min => 100
+PASS - dataset ID30: durasi min => 100
+PASS - dataset ID30: frekuensi=2 (min1,max6) => 80
+PASS - dataset ID30: M1 manual = 95.0
+PASS - dataset ID26: durasi max (24) => 0
+PASS - dataset ID29: daya max (5000) => 0
+PASS - dataset aktual: semua M1 dalam [0,100]
+INFO dataset M1: ID30=95.000000 ID26(durasi24)=53.773774 ID29(daya5000)=24.347826
+SUMMARY checks=49 failures=0 -> PASS

@@ -1,0 +1,190 @@
+PASS - crud: tambah record valid
+PASS - crud: jumlah record 1 setelah tambah
+PASS - crud: tolak ID duplikat pada tambah
+PASS - crud: jumlah tetap 1 setelah duplikat ditolak
+PASS - crud: ubah record by ID
+PASS - crud: nama berubah setelah update
+PASS - crud: daya berubah setelah update
+PASS - crud: update ID tidak ditemukan ditolak
+PASS - crud: hapus ID tidak ditemukan ditolak
+PASS - crud: hapus record by ID
+PASS - crud: list kosong setelah hapus
+PASS - crud: tambah record dengan nama kosong
+PASS - crud: record nama kosong berstatus DATA_INCOMPLETE
+PASS - crud: tambah record daya di luar rentang
+PASS - crud: record daya 0 berstatus INVALID
+PASS - crud: tolak record dengan ID kosong
+PASS - validasi: record dasar valid
+PASS - validasi: ID kosong = DATA_INCOMPLETE
+PASS - validasi: nama kosong = DATA_INCOMPLETE
+PASS - validasi: data_origin kosong = DATA_INCOMPLETE
+PASS - validasi: seed tidak diketahui = DATA_INCOMPLETE
+PASS - validasi: hari tidak diketahui = DATA_INCOMPLETE
+PASS - validasi: daya NaN = DATA_INCOMPLETE
+PASS - validasi: daya tak hingga = INVALID
+PASS - validasi: daya batas bawah 1 valid
+PASS - validasi: daya batas atas 100000 valid
+PASS - validasi: daya 0.999 invalid
+PASS - validasi: daya di atas batas invalid
+PASS - validasi: durasi 0 valid
+PASS - validasi: durasi 24 valid
+PASS - validasi: durasi negatif invalid
+PASS - validasi: durasi di atas 24 invalid
+PASS - validasi: frekuensi 0 valid
+PASS - validasi: frekuensi 1000 valid
+PASS - validasi: frekuensi di atas 1000 invalid
+PASS - validasi: target 0 valid
+PASS - validasi: target 100 valid
+PASS - validasi: target 101 invalid
+PASS - validasi: realisasi negatif invalid
+PASS - validasi: realisasi 100 valid
+PASS - validasi: hari 1 valid
+PASS - validasi: hari 366 valid
+PASS - validasi: hari 367 invalid
+PASS - validasi: tarif 0 invalid
+PASS - validasi: data_origin non-SYNTHETIC invalid
+PASS - formula: tambah A
+PASS - formula: tambah B
+PASS - formula: tambah C
+PASS - formula: 3 record VALID diskor
+PASS - formula: tidak ada incomplete/invalid
+PASS - formula: M1 A = 100 (skor min pada semua COST)
+PASS - formula: M1 B = 50 (tengah)
+PASS - formula: M1 C = 0 (skor max pada semua COST)
+PASS - formula: turunan M2 A (potensi 0.6, gap 10, biaya 8100)
+PASS - formula: turunan M2 B (potensi 4.8, gap 10, biaya 28800)
+PASS - formula: turunan M2 C (potensi 16.2, gap 10, biaya 56700)
+PASS - formula: M2 A = 42.5
+PASS - formula: M2 B = 42.6210826211
+PASS - formula: M2 C = 57.5
+PASS - formula: S A = 0.5*M1+0.5*M2 = 71.25
+PASS - formula: S B = 46.3105413105
+PASS - formula: S C = 28.75
+PASS - formula: S = 0.50M1 + 0.50M2 konsisten semua record
+PASS - konstan: tambah X
+PASS - konstan: tambah Y (nilai identik)
+PASS - konstan: 2 record VALID
+PASS - konstan: max==min => M1=M2=S=50
+PASS - konstan: catatan max==min dijelaskan
+PASS - kosong-valid: tidak ada record VALID
+PASS - kosong-valid: hitungan incomplete/invalid benar
+PASS - kosong-valid: catatan tidak ada VALID
+PASS - kosong-valid: ranking kosong
+PASS - campuran: tambah VALID
+PASS - campuran: status dihitung VALID=1, incomplete=1, invalid=1
+PASS - campuran: satu-satunya VALID memakai aturan max==min (S=50)
+PASS - campuran: hanya VALID masuk ranking
+PASS - tie: tambah ID 10
+PASS - tie: tambah ID 2 (nilai identik)
+PASS - tie: ranking berisi 2 record
+PASS - tie: tie-break ID numerik naik (2 sebelum 10)
+PASS - sort: vector kosong aman
+PASS - sort: satu elemen tetap
+PASS - search: muat dataset 30 record
+PASS - search: ID 17 ditemukan
+PASS - search: ID 999 tidak ditemukan
+PASS - search: nama 'kulkas' menemukan 6 record
+PASS - search: nama case-insensitive 'KULKAS' menemukan 6 record
+PASS - search: nama tidak ditemukan menghasilkan 0 record
+PASS - list: kosong saat dibuat
+PASS - list: hapus pada list kosong ditolak
+PASS - list: insertBack 1
+PASS - list: insertBack 2
+PASS - list: insertFront 0
+PASS - list: insertAt(2)
+PASS - list: insertBack ID duplikat ditolak
+PASS - list: insertAt indeks negatif ditolak
+PASS - list: insertAt melebihi count ditolak
+PASS - list: count 4 setelah penyisipan
+PASS - list: urutan traversal 0,1,15,2
+PASS - list: head menunjuk elemen pertama
+PASS - list: tail menunjuk elemen terakhir
+PASS - list: findById mengembalikan node yang benar
+PASS - list: removeFront
+PASS - list: removeBack
+PASS - list: sisa 1,15 setelah hapus depan/belakang
+PASS - list: removeAt(1)
+PASS - list: removeById terakhir
+PASS - list: kosong dan head/tail nullptr setelah semua dihapus
+PASS - stack: kosong saat dibuat
+PASS - stack: peek kosong nullptr
+PASS - stack: push 1
+PASS - stack: push 2
+PASS - stack: push ketiga ditolak overflow
+PASS - stack: peek elemen teratas
+PASS - stack: snapshot LIFO 2,1
+PASS - stack: pop pertama 2
+PASS - stack: pop kedua 1
+PASS - stack: pop kosong ditolak
+PASS - stack: clear mengosongkan
+PASS - undo: hapus U
+PASS - undo: U hilang
+PASS - undo: undo hapus U (kembalikan delete)
+PASS - undo: U dipulihkan
+PASS - undo: undo tambah U (LIFO berikutnya)
+PASS - undo: U terhapus setelah undo ADD
+PASS - undo: stack kosong ditolak
+PASS - save/load: muat dataset awal
+PASS - save/load: simpan dataset
+PASS - save/load: muat ulang dataset
+PASS - save/load: jumlah record tetap 30
+PASS - save/load: semua field identik setelah round-trip
+PASS - save/load: load file rusak ditolak
+PASS - save/load: data aktif utuh setelah load ditolak
+PASS - save/load: load file tidak ada ditolak
+PASS - save/load: data aktif utuh saat file tidak ada
+PASS - save/load: simpan ke direktori tidak ada gagal
+PASS - dataset: muat 30 record sintetis
+PASS - dataset: tepat 30 record
+PASS - dataset: seluruh ID unik
+PASS - dataset: semua record VALID
+PASS - dataset: semua data_origin SYNTHETIC
+PASS - dataset: semua seed 42 (reproducible)
+PASS - dataset: rentang daya 5..5000 W
+PASS - dataset: rentang durasi 1..24 jam/hari
+PASS - dataset: rentang frekuensi 1..6 kali/hari
+PASS - dataset: rentang target 5..41 %
+PASS - dataset: rentang realisasi 0..95 %
+PASS - dataset: ID 23 dan 24 tersedia untuk uji tie
+PASS - dataset: hitung skor 30 VALID tanpa skip
+PASS - dataset: relasi turunan M2 konsisten (potensi/gap/biaya)
+PASS - dataset: ranking berisi 30 record VALID
+PASS - dataset: ranking terurut non-increasing dengan tie-break
+PASS - dataset: tie S/M1 identik -> ID 23 sebelum ID 24
+PASS - dataset: setiap record ranking memiliki kategori eksplisit
+PASS - kategori: 100 = Sangat Baik
+PASS - kategori: batas 80 = Sangat Baik
+PASS - kategori: 79.99 = Baik
+PASS - kategori: batas 65 = Baik
+PASS - kategori: 64.99 = Cukup
+PASS - kategori: batas 50 = Cukup
+PASS - kategori: 49.99 = Perlu Optimalisasi
+PASS - parsing: trimText memangkas spasi
+PASS - parsing: trimText spasi semua menjadi kosong
+PASS - parsing: double valid
+PASS - parsing: double dengan sisa teks ditolak
+PASS - parsing: NaN ditolak
+PASS - parsing: infinity ditolak
+PASS - parsing: integer valid
+PASS - parsing: integer dengan sisa teks ditolak
+PASS - parsing: integer overflow int ditolak
+PASS - parsing: status VALID dikenali
+PASS - parsing: status huruf kecil ditolak
+PASS - parsing: toLowerAscii
+PASS - parsing: containsIgnoreCase substring
+PASS - parsing: containsIgnoreCase tidak cocok
+PASS - call stack: ranking dihasilkan
+PASS - call stack: semua event ENTER/EXIT terekam
+PASS - call stack: nesting showRanking->buildRanking->selectionSort valid
+PASS - menu: load+skor+ranking+tampil+keluar tanpa error
+PASS - menu: dataset termuat 30 record
+PASS - menu: pesan load 30 record
+PASS - menu: ringkasan skor VALID=30
+PASS - menu: tabel ranking tampil
+PASS - menu: input tidak valid tetap dapat keluar normal
+PASS - menu: tolak pilihan di luar rentang
+PASS - menu: tolak pilihan nonangka
+PASS - menu: tolak pilihan kosong
+PASS - menu: EOF keluar aman
+PASS - menu: pesan EOF jelas
+SUMMARY checks=189 failures=0 -> PASS

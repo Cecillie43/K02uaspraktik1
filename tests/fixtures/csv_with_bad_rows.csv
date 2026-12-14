@@ -1,0 +1,7 @@
+id,nama_peralatan,daya_watt,durasi_jam_per_hari,frekuensi_kali_per_hari,target_penghematan_persen,realisasi_penghematan_persen,hari_per_periode,tarif_rp_per_kwh,status,data_origin,seed
+900,Fixture Valid,100.0,2.00,1,10.0,5.0,30,1500.00,VALID,SYNTHETIC,42
+901,Bad Power,abc,2.00,1,10.0,5.0,30,1500.00,VALID,SYNTHETIC,42
+900,Fixture Duplicate,100.0,2.00,1,10.0,5.0,30,1500.00,VALID,SYNTHETIC,42
+902,Too Few Columns,100.0,2.00,1
+903,Out of Range,-5.0,2.00,1,10.0,5.0,30,1500.00,VALID,SYNTHETIC,42
+904,Incomplete,,2.00,1,10.0,5.0,30,1500.00,VALID,SYNTHETIC,42

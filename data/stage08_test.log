@@ -1,0 +1,76 @@
+PASS - parser: double valid 3.14
+PASS - parser: double trim spasi
+PASS - parser: double kosong ditolak
+PASS - parser: double nonangka ditolak
+PASS - parser: double format ganda ditolak
+PASS - parser: int -1 valid
+PASS - parser: int trim spasi
+PASS - parser: int desimal ditolak
+PASS - parser: int nonangka ditolak
+PASS - parser: int overflow ditolak
+PASS - dataset: muat 30 record dari data/dataset_synthetic.csv
+PASS - dataset: jumlah record = 30
+PASS - dataset: pesan load memuat '30 record'
+PASS - dataset: semua 30 record VALID
+PASS - dataset: tidak ada DATA_INCOMPLETE
+PASS - dataset: tidak ada INVALID
+PASS - dataset: 30 record mendapat skor
+PASS - dataset: S = 0.50*M1 + 0.50*M2 untuk semua record
+PASS - dataset: M1 = 0.35*daya + 0.40*durasi + 0.25*frekuensi
+PASS - dataset: M2 = 0.40*potensi + 0.35*gap + 0.25*biaya
+PASS - ranking: 30 record VALID diranking
+PASS - ranking: hanya record VALID yang masuk
+PASS - ranking: urutan tidak menurun (Selection Sort)
+PASS - search: ID 1 ditemukan
+PASS - search: ID 9999 tidak ditemukan
+PASS - search: nama memuat 'lampu' ditemukan
+PASS - exclusion: validCount = 3
+PASS - exclusion: incompleteCount = 1
+PASS - exclusion: invalidCount = 1
+PASS - exclusion: ranking hanya 3 record VALID
+PASS - exclusion: DATA_INCOMPLETE tidak masuk ranking
+PASS - exclusion: INVALID tidak masuk ranking
+PASS - exclusion: alasan DATA_INCOMPLETE dicatat
+PASS - exclusion: alasan INVALID dicatat
+PASS - exclusion: laporan ranking menjelaskan DATA_INCOMPLETE
+PASS - exclusion: laporan ranking menjelaskan INVALID
+PASS - CRUD: tambah record 101
+PASS - CRUD: count = 1 setelah tambah
+PASS - CRUD: duplikat ID ditolak
+PASS - CRUD: ubah record 101
+PASS - CRUD: nama berubah setelah update
+PASS - CRUD: daya berubah setelah update
+PASS - CRUD: flag skor menjadi tidak segar setelah update
+PASS - CRUD: hapus record 101
+PASS - CRUD: list kosong setelah hapus
+PASS - CRUD: hapus ID tidak ada ditolak
+PASS - CRUD: update ID tidak ada ditolak
+PASS - file: muat dataset untuk round-trip
+PASS - file: simpan CSV round-trip
+PASS - file: pesan simpan 30 record
+PASS - file: muat ulang CSV round-trip
+PASS - file: round-trip jumlah record = 30
+PASS - file: record ID 1 ada di kedua list
+PASS - file: nama record ID 1 sama setelah round-trip
+PASS - file: daya record ID 1 sama setelah round-trip
+PASS - file: siapkan record penjaga
+PASS - file: muat file tidak ada mengembalikan gagal
+PASS - file: data aktif tidak berubah saat load gagal (transactional)
+PASS - menu: keluar normal dengan pilihan 11
+PASS - menu: list tetap kosong pada input aman
+PASS - menu: input kosong ditolak dengan pesan
+PASS - menu: pilihan nonangka ditolak
+PASS - menu: pilihan di luar rentang ditolak
+PASS - menu: operasi pada list kosong ditangani
+PASS - menu: EOF langsung keluar tanpa crash
+PASS - menu: EOF dilaporkan
+PASS - menu: nonangka field tambah tidak menyebabkan crash
+PASS - menu: tambah dengan daya nonangka dibatalkan
+PASS - menu: validasi field angka memberi pesan
+PASS - menu: alur tambah-hitung-ranking-cari-keluar selesai
+PASS - menu: record hasil tambah tersimpan
+PASS - menu: record tambah berstatus VALID
+PASS - menu: max==min pada satu record => S=50
+PASS - menu: pencarian ID setelah tambah menemukan record
+PASS - menu: ranking ditampilkan
+SUMMARY checks=75 failures=0 -> PASS

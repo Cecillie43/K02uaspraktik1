@@ -1,0 +1,80 @@
+PASS - stack: kosong saat dibuat
+PASS - stack: size 0 saat dibuat
+PASS - stack: kapasitas tetap 3
+PASS - stack: peek kosong = nullptr
+PASS - stack: push 1
+PASS - stack: push 2
+PASS - stack: push 3
+PASS - stack: size 3 setelah tiga push
+PASS - stack: push ke-4 ditolak (overflow)
+PASS - stack: size tetap 3 saat overflow
+PASS - stack: peek = elemen teratas (3)
+PASS - stack: snapshot berisi 3 elemen
+PASS - stack: snapshot urutan LIFO (3,2,1)
+PASS - stack: pop pertama = 3 (LIFO)
+PASS - stack: pop kedua = 2 (LIFO)
+PASS - stack: pop ketiga = 1 (LIFO)
+PASS - stack: pop pada stack kosong ditolak
+PASS - stack: kosong setelah semua pop
+PASS - stack: clear mengosongkan stack
+PASS - undo: tambah A
+PASS - undo: tambah B
+PASS - undo: stack berisi 2 aksi
+PASS - undo: top stack adalah aksi terakhir (B)
+PASS - undo: undo aksi terakhir
+PASS - undo: pesan undo ADD B
+PASS - undo: B terhapus setelah undo
+PASS - undo: A masih ada (LIFO)
+PASS - undo: undo aksi kedua
+PASS - undo: list kosong setelah semua undo
+PASS - undo: stack kosong ditolak
+PASS - undo: pesan stack kosong
+PASS - undo: update U1
+PASS - undo: nama berubah
+PASS - undo: undo update
+PASS - undo: pesan undo UPDATE
+PASS - undo: nama lama dipulihkan
+PASS - undo: daya lama dipulihkan
+PASS - undo: hapus D1
+PASS - undo: D1 hilang setelah hapus
+PASS - undo: undo hapus
+PASS - undo: pesan undo DELETE
+PASS - undo: D1 dipulihkan
+PASS - undo: data D1 utuh
+PASS - undo: status D1 tetap VALID
+PASS - csv: tambah record nama berkuot/koma
+PASS - csv: simpan record nama berkuot/koma
+PASS - csv: muat kembali record nama berkuot/koma
+PASS - csv: escaping nama dengan koma dan kuot round-trip
+PASS - csv: nilai daya round-trip pada nama berkuot
+PASS - round-trip: muat dataset 30 record
+PASS - round-trip: simpan dataset
+PASS - round-trip: muat ulang dataset
+PASS - round-trip: jumlah record tetap 30
+PASS - round-trip: 30 pasangan record dibandingkan
+PASS - round-trip: seluruh field identik setelah save/load
+PASS - transactional: tolak file kosong
+PASS - transactional: data aktif utuh setelah tolak file kosong
+PASS - transactional: tolak header rusak
+PASS - transactional: data aktif utuh setelah tolak header rusak
+PASS - transactional: tolak field kurang
+PASS - transactional: data aktif utuh setelah tolak field kurang
+PASS - transactional: tolak ID duplikat
+PASS - transactional: data aktif utuh setelah tolak ID duplikat
+PASS - transactional: tolak kuot tidak tertutup
+PASS - transactional: data aktif utuh setelah tolak kuot tidak tertutup
+PASS - transactional: tolak file tidak ditemukan
+PASS - transactional: data aktif utuh saat file tidak ada
+PASS - transactional: tolak fixture dengan baris rusak
+PASS - transactional: data aktif utuh setelah fixture rusak
+PASS - file: error tulis saat direktori tidak ada
+PASS - file: pesan error tulis jelas
+PASS - menu undo: keluar normal
+PASS - menu undo: dua aksi ADD berhasil di-undo (LIFO)
+PASS - menu undo: stack kosong setelah dua undo
+PASS - menu undo: riwayat menampilkan Stack LIFO
+PASS - menu undo: undo pertama menghapus record terakhir (302)
+PASS - menu undo: undo kedua menghapus record sebelumnya (301)
+PASS - menu undo: riwayat kosong tidak menggantung
+PASS - menu undo: pesan riwayat kosong
+SUMMARY checks=79 failures=0 -> PASS

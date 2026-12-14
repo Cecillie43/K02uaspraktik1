@@ -1,0 +1,9 @@
+compile: g++ -std=c++17 -Wall -Wextra -pedantic tools/generate_data.cpp -o generate_data
+compile_exit: 0
+run: ./generate_data
+Generated 30 synthetic records
+File: data/dataset_synthetic.csv
+seed=42 data_origin=SYNTHETIC status=VALID header_fields=12
+ranges: power[5.00,5000.00]W duration[1.00,24.00]h target[5.00,41.00]% realization[0.00,95.00]%
+VALIDATION: PASS
+run_exit: 0

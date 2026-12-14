@@ -1,0 +1,41 @@
+PASS - sort kosong: tidak crash, hasil kosong
+PASS - sort satu elemen: tetap sama
+PASS - sort urutan terbalik: descending by skor
+PASS - sort tie-break: skor desc, M1 desc, ID asc (numeric)
+PASS - sort tie-break: seluruh record ikut tertukar
+PASS - search kosong: ID tidak ditemukan
+PASS - search kosong: nama tidak ditemukan
+PASS - search ID: ditemukan
+PASS - search ID: tidak ditemukan
+PASS - search nama: substring case-insensitive
+PASS - search nama: mengembalikan semua yang cocok
+PASS - search nama: tidak ditemukan
+PASS - call stack: ranking dihasilkan
+PASS - call stack: ada ENTER show/build/sort
+PASS - call stack: urutan masuk/keluar sesuai nested call
+INFO call trace:
+  ENTER showRanking
+  ENTER buildRanking
+  ENTER selectionSortRanking
+  EXIT  selectionSortRanking
+  EXIT  buildRanking
+  EXIT  showRanking
+PASS - dataset: 30 record termuat
+PASS - dataset: 30 VALID dihitung
+PASS - dataset: ranking berisi 30 record VALID
+PASS - dataset: urutan ranking sesuai comparator
+PASS - dataset: ID 23 dan 24 ada
+PASS - dataset: tie 23/24 -> ID 23 sebelum 24
+INFO top 5 ranking (ID, S, M1):
+  1. ID=30 S=77.5007 M1=95 M2=60.0013
+  2. ID=19 S=76.9176 M1=93.6112 M2=60.224
+  3. ID=9 S=76.8042 M1=95.5366 M2=58.0719
+  4. ID=6 S=76.8005 M1=94.7796 M2=58.8213
+  5. ID=10 S=75.7575 M1=95.8284 M2=55.6867
+INFO tie case: pos23=12 pos24=13 S23=73.2026 S24=73.2026 M123=82.2661 M124=82.2661
+PASS - dataset: search ID 23 ditemukan
+PASS - dataset: search ID 999 tidak ditemukan
+PASS - dataset: search nama 'kulkas' ditemukan
+PASS - dataset: search nama tidak ada -> kosong
+PASS - dataset: search ID 30 (edge case) ditemukan
+SUMMARY checks=26 failures=0 -> PASS

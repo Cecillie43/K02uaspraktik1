@@ -1,0 +1,69 @@
+PASS - turunan: baseline 1000W*5h*30 = 150 kWh
+PASS - turunan: baseline 500W*2h*30 = 30 kWh
+PASS - turunan: daya 0 => baseline 0 (aman)
+PASS - turunan: setelah 20% dari 150 = 120
+PASS - turunan: realisasi 0% => setelah=baseline
+PASS - turunan: realisasi 100% => setelah=0
+PASS - turunan: potensi 30 kWh
+PASS - turunan: potensi 0 saat realisasi 0
+PASS - turunan: potensi clamp ke 0 (realisasi negatif defensif)
+PASS - turunan: gap 5 pp
+PASS - turunan: gap absolut
+PASS - turunan: gap 0 saat tepat target
+PASS - turunan: biaya 120*1500=180000
+PASS - turunan: biaya 0 saat energi 0
+PASS - potensi BENEFIT: min 0
+PASS - potensi BENEFIT: max 100
+PASS - potensi BENEFIT: tengah 50
+PASS - gap COST: 0 pp => 100
+PASS - gap COST: 20 pp => 0
+PASS - gap COST: tengah 50
+PASS - biaya COST: min 100
+PASS - biaya COST: max 0
+PASS - biaya COST: tengah 50
+PASS - potensi max==min: 50
+PASS - gap max==min: 50
+PASS - biaya max==min: 50
+PASS - agregasi M2: contoh manual 63.0
+PASS - agregasi M2: nilai 63.0
+PASS - agregasi M2: bobot total 100%
+PASS - agregasi M2: nol
+PASS - M2 dataset kecil: 3 VALID
+PASS - M2 A: potensi 60
+PASS - M2 A: gap 0
+PASS - M2 A: biaya 360000
+PASS - M2 B: potensi 0
+PASS - M2 B: gap 20
+PASS - M2 B: biaya 450000
+PASS - M2 A: skor potensi 100 (max)
+PASS - M2 A: skor gap 100 (min gap)
+PASS - M2 A: skor biaya 100 (min biaya)
+PASS - M2 A: agregasi 100
+PASS - M2 B: skor potensi 0
+PASS - M2 B: skor gap 0
+PASS - M2 B: skor biaya 0
+PASS - M2 B: agregasi 0
+PASS - M2 C: skor potensi 50
+PASS - M2 C: skor gap 50
+PASS - M2 C: skor biaya 50
+PASS - M2 C: agregasi 50
+INFO M2 manual: A=100.000000 B=0.000000 C=50.000000
+PASS - M2 max==min: indikator 50
+PASS - M2 max==min: M2=50
+PASS - M2 max==min: catatan ada
+PASS - M2 kosong: validCount 0
+PASS - M2 campuran: 1/1/1
+PASS - M2 incomplete: m2 NaN (tidak diskor 0)
+PASS - M2 invalid: m2 NaN (tidak diskor 0)
+PASS - dataset aktual: 30 termuat
+PASS - dataset aktual M2: 30 VALID
+PASS - dataset ID27: realisasi 0% => potensi 0
+PASS - dataset ID27: skor potensi 0 (min)
+PASS - dataset ID28: potensi manual
+PASS - dataset ID28: gap manual
+PASS - dataset ID28: biaya manual
+INFO ID28 baseline=27.585720 potensi=26.206434 gap=77.600000 biaya=2068.929000
+PASS - dataset aktual: semua M2 dalam [0,100]
+PASS - dataset ID29: biaya besar (high load)
+INFO ID27 potensi=0.000000 ID29 biaya=1912500.000000
+SUMMARY checks=65 failures=0 -> PASS

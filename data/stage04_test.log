@@ -1,0 +1,86 @@
+compile: g++ -std=c++17 -Wall -Wextra -pedantic -Isrc src/candidate.cpp src/linked_list.cpp src/csv_loader.cpp tests/stage04_test.cpp -o stage04_test
+compile_exit: 0
+run: ./stage04_test
+PASS - kosong: count 0
+PASS - kosong: empty true
+PASS - kosong: head nullptr
+PASS - kosong: tail nullptr
+PASS - kosong: find nullptr
+PASS - kosong: remove front/back gagal
+PASS - kosong: removeAt/removeById gagal
+PASS - kosong: update gagal
+PASS - kosong: clear aman
+PASS - satu: insertBack
+PASS - satu: count 1
+PASS - satu: head == tail
+PASS - satu: next nullptr
+PASS - satu: findById head
+PASS - satu: duplikat ditolak
+PASS - satu: updateById
+PASS - satu: update terlihat
+PASS - satu: update id tidak ada gagal
+PASS - satu: removeById
+PASS - satu: kosong setelah removeById
+PASS - satu: insert lalu removeFront
+PASS - satu: insert lalu removeBack
+PASS - banyak: insert 3 node
+PASS - banyak: traversal urutan A B C
+PASS - banyak: link head -> B
+PASS - banyak: link B -> C
+PASS - banyak: tail menunjuk C
+PASS - banyak: traversal 3 node
+PASS - banyak: update tengah
+PASS - banyak: hapus tengah
+PASS - banyak: urutan setelah hapus tengah
+PASS - banyak: insertAt tengah
+PASS - banyak: urutan setelah insertAt
+PASS - banyak: insertFront D
+PASS - banyak: urutan D A B C
+PASS - banyak: hapus awal dan akhir
+PASS - banyak: sisa A B
+PASS - semua posisi: hapus awal
+PASS - semua posisi: hapus tengah
+PASS - semua posisi: hapus akhir
+PASS - semua posisi: sisa B C dengan tail tetap benar
+PASS - semua posisi: tail menunjuk C
+PASS - semua posisi: hapus sisa via id
+PASS - semua posisi: kosong total
+PASS - tidak ditemukan: find
+PASS - tidak ditemukan: update
+PASS - tidak ditemukan: removeById
+PASS - tidak ditemukan: removeAt di luar indeks
+PASS - tidak ditemukan: insertAt di luar indeks
+PASS - tidak ditemukan: list tidak berubah
+PASS - alamat: tiga node ada
+PASS - alamat: rantai next benar
+PASS - alamat: tail menunjuk node ketiga
+INFO alamat konseptual: head=0x569e43e014d0 first.next=0x569e43e01310 second.next=0x569e43e018f0 third.next=nullptr
+PASS - display: memuat nama
+PASS - display: memuat status
+PASS - validasi: record valid
+PASS - validasi: kosong -> DATA_INCOMPLETE
+PASS - validasi: di luar rentang -> INVALID
+PASS - validasi: data_origin non-SYNTHETIC -> INVALID
+PASS - csv utama: tidak fatal
+PASS - csv utama: loaded 30
+PASS - csv utama: skipped 0
+PASS - csv utama: tanpa error
+PASS - csv utama: linked list 30 node
+PASS - csv utama: id 1 dan 30 ada
+PASS - csv utama: semua VALID
+PASS - csv utama: traversal 30 node
+PASS - fixture: tidak fatal
+PASS - fixture: loaded 3 (valid+invalid+incomplete)
+PASS - fixture: skipped 3
+PASS - fixture: 3 pesan error
+PASS - fixture: nomor baris 3 dilaporkan
+PASS - fixture: nomor baris 4 dilaporkan
+PASS - fixture: nomor baris 5 dilaporkan
+PASS - fixture: baris gagal parse tidak dimasukkan
+PASS - fixture: id 900 VALID
+PASS - fixture: id 903 INVALID (di luar rentang)
+PASS - fixture: id 904 DATA_INCOMPLETE
+PASS - fixture: field kosong disimpan NaN bukan 0
+PASS - fixture: list berisi 3 node
+SUMMARY checks=80 failures=0 -> PASS
+run_exit: 0
