@@ -13,7 +13,7 @@ Model AI: Big Pickle via OpenCode (sesuai aturan). Tidak ada pergantian provider
 | ASan/UBSan tahap 10 | PASS | `./stage10_test_asan` -> `SUMMARY checks=189 failures=0 -> PASS` (`data/stage10_test_asan.log`) |
 | Regresi tahap 04-09 | PASS | 04:80, 05:26, 06:49, 07:65, 08:75, 09:79 (semua `failures=0`) |
 | Smoke app/menu kosong | PASS | `printf '2\n3\n4\n5\n6\n7\n8\n11\n' | ./k02_app` keluar normal, pesan list kosong/riwayat kosong |
-| Web parity | NOT RUN | folder `web/` belum ada (tahap 12) |
+| Web parity | PASS | `TEST_PARITY.md`: 7/7 vektor (5 skor + 2 status) identik C++ vs web; log `data/stage12_parity_cpp.log` / `data/stage12_parity_web.log`. Deploy: NOT RUN (belum ada persetujuan publikasi). |
 
 ## Perintah yang dijalankan (aktual)
 
@@ -64,7 +64,8 @@ Tidak ada perubahan formula/bobot/rubrik. Tidak ada defect algoritma produksi ya
 
 ## Catatan keterbatasan
 
-- Web demo (`web/`) belum ada, sehingga pengujian parity C++ vs web: NOT RUN (sesuai tahap 12).
+- Web demo (`web/`) sudah ada; parity diuji pada fungsi murni (7 vektor) dan PASS, tetapi rendering
+  DOM/browser tidak diuji otomatis dan deployment GitHub Pages: NOT RUN (menunggu persetujuan eksplisit).
 - Pengujian dilakukan pada dataset sintetis 30 record (seed 42) dan skenario terkontrol/unit/integration; bukan bukti empiris domain energi.
 - Regresi stage08 perlu menyertakan `src/stack.cpp` saat link karena `app.cpp` sekarang bergantung pada modul stack (perilaku aktual build).
 - Binary test/build (`stage10_test`, `stage10_test_asan`, `k02_app`, dll.) adalah artefak lokal; tidak di-commit.

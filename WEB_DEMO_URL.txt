@@ -1,0 +1,5 @@
+NOT VERIFIED
+Alasan: demo web statis sudah dibuat di web/ dan parity diuji (lihat TEST_PARITY.md), tetapi belum di-push/publikasikan ke GitHub Pages karena belum ada persetujuan eksplisit dari mahasiswa dan audit publikasi belum dilakukan.
+Status deploy: NOT RUN
+Cara mencoba lokal: buka web/index.html langsung di browser (data dan logika tertanam, tanpa server/backend), atau jalankan C++17 di Codespaces untuk audit source.
+Jangan mengisi URL di sini sebelum URL GitHub Pages benar-benar aktif dan diuji tanpa login.

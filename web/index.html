@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K02 — Demo Pemantauan &amp; Optimalisasi Konsumsi Energi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">UAS Praktik 1 · Kelompok K02</p>
+      <h1>Pemantauan &amp; Optimalisasi Konsumsi Energi</h1>
+      <p class="lead">
+        Demo web statis untuk melihat 30 record sintetis, memeriksa status data,
+        menghitung skor M1/M2/S, mencari record, dan menampilkan ranking.
+      </p>
+      <p class="warning">
+        Data sepenuhnya sintetis. Formula, bobot, tarif, dan rubrik adalah asumsi simulasi UAS —
+        bukan tarif resmi, rekomendasi teknis, diagnosis, atau bukti empiris.
+      </p>
+      <p class="note">
+        Implementasi algoritma utama tetap <strong>C++17 console</strong>.
+        Demo ini adalah antarmuka HTML/CSS/JavaScript statis, bukan eksekusi binary C++ dan bukan backend.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="summary-title">
+      <div class="section-head">
+        <h2 id="summary-title">Ringkasan Status</h2>
+        <button id="reset-button" type="button">Reset ke 30 data awal</button>
+      </div>
+      <div id="summary" class="summary-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-labelledby="search-title">
+      <h2 id="search-title">Cari Record</h2>
+      <form id="search-form" class="inline-form">
+        <label for="search-mode">Mode</label>
+        <select id="search-mode">
+          <option value="id">ID</option>
+          <option value="nama">Nama (substring)</option>
+        </select>
+        <label for="search-key">Kata kunci</label>
+        <input id="search-key" type="text" placeholder="contoh: 17 atau kulkas" autocomplete="off">
+        <button type="submit">Cari</button>
+      </form>
+      <div id="search-panel" class="search-panel" hidden></div>
+    </section>
+
+    <section class="card" aria-labelledby="ranking-title">
+      <h2 id="ranking-title">Ranking VALID (top 10)</h2>
+      <p class="muted">
+        Selection Sort manual: skor akhir S turun, lalu M1 turun, lalu ID naik.
+        Hanya record <code>VALID</code> yang masuk ranking; <code>DATA_INCOMPLETE</code>/<code>INVALID</code> tidak diskor.
+      </p>
+      <ol id="ranking-list" class="ranking-list" aria-live="polite"></ol>
+    </section>
+
+    <section class="card" aria-labelledby="add-title">
+      <h2 id="add-title">Tambah Record Uji</h2>
+      <p class="muted">
+        Kosongkan field angka untuk menghasilkan <code>DATA_INCOMPLETE</code>; isi di luar rentang
+        untuk menghasilkan <code>INVALID</code>. Dataset awal tetap 30 record sampai tombol reset.
+      </p>
+      <form id="add-form" class="grid-form">
+        <label>ID <input id="add-id" type="text" placeholder="101"></label>
+        <label>Nama <input id="add-nama" type="text" placeholder="Lampu LED Zona-31"></label>
+        <label>Daya (W) <input id="add-daya" type="text" inputmode="decimal" placeholder="100"></label>
+        <label>Durasi (jam/hari) <input id="add-durasi" type="text" inputmode="decimal" placeholder="4"></label>
+        <label>Frekuensi (kali/hari) <input id="add-frekuensi" type="text" inputmode="decimal" placeholder="2"></label>
+        <label>Target (%) <input id="add-target" type="text" inputmode="decimal" placeholder="20"></label>
+        <label>Realisasi (%) <input id="add-realisasi" type="text" inputmode="decimal" placeholder="15"></label>
+        <label>Hari/periode <input id="add-hari" type="text" inputmode="numeric" placeholder="30"></label>
+        <label>Tarif (Rp/kWh) <input id="add-tarif" type="text" inputmode="decimal" placeholder="1500"></label>
+        <label>Seed <input id="add-seed" type="text" inputmode="numeric" placeholder="42"></label>
+        <div class="form-actions">
+          <button type="submit">Tambah &amp; Hitung</button>
+        </div>
+      </form>
+      <p id="add-message" class="message" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="table-title">
+      <h2 id="table-title">Data &amp; Skor</h2>
+      <p class="muted">
+        Skor ditampilkan 2 desimal; perhitungan internal tidak dibulatkan sebelum agregasi.
+        Nilai turunan M2: baseline kWh/bulan, energi setelah skenario, potensi penghematan,
+        gap target, dan biaya simulasi.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nama</th>
+              <th>Daya (W)</th>
+              <th>Durasi</th>
+              <th>Frekuensi</th>
+              <th>Target (%)</th>
+              <th>Realisasi (%)</th>
+              <th>Status</th>
+              <th>M1</th>
+              <th>M2</th>
+              <th>S</th>
+            </tr>
+          </thead>
+          <tbody id="data-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      K02 · Contoh akademik. Tarif 1500 Rp/kWh dan periode 30 hari adalah parameter simulasi.
+      Demo ini tidak mengirim data ke server mana pun.
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

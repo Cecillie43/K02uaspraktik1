@@ -1,0 +1,14 @@
+stage04: exit=0 | SUMMARY checks=80 failures=0 -> PASS
+stage05: exit=0 | SUMMARY checks=26 failures=0 -> PASS
+stage06: exit=0 | SUMMARY checks=49 failures=0 -> PASS
+stage07: exit=0 | SUMMARY checks=65 failures=0 -> PASS
+stage08: exit=0 | SUMMARY checks=75 failures=0 -> PASS
+stage09: exit=0 | SUMMARY checks=79 failures=0 -> PASS
+stage10: exit=0 | SUMMARY checks=189 failures=0 -> PASS
+stage11: exit=0 | SUMMARY checks=45 failures=0 -> PASS
+parity_cpp: exit=0
+parity_web: exit=0
+parity_diff: exit=0 (0=identik)
+smoke_app: exit=0
+stage10_asan: exit=0 | SUMMARY checks=189 failures=0 -> PASS
+stage11_asan: exit=0 | SUMMARY checks=45 failures=0 -> PASS

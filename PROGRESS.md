@@ -3,8 +3,8 @@
 ## Status umum
 - Kelompok: K02 (Pemantauan dan Optimalisasi Konsumsi Energi)
 - Model AI: Big Pickle via OpenCode (sesuai aturan)
-- Tahap aktif: 10 selesai, menunggu instruksi tahap 11
-- Blocker: tidak ada (publikasi belum diminta; butuh persetujuan eksplisit sebelum push/Pages)
+- Tahap aktif: seluruh tahap 01-12 selesai; publikasi GitHub Pages menunggu persetujuan eksplisit
+- Blocker: PUBLISH_BLOCKED — belum ada persetujuan eksplisit untuk push/publikasi; `WEB_DEMO_URL.txt` = NOT VERIFIED (deploy NOT RUN)
 
 ## Log tahap (01-12)
 
@@ -19,9 +19,9 @@
 | 07 | 07_implementasi_m2.md | DONE | M2 K02 (potensi 40% BENEFIT, gap target 35% COST, biaya 25% COST) diimplementasikan: turunan terpisah, konversi per indikator, agregasi, max==min=50, DATA_INCOMPLETE/INVALID dilewati. Unit test 65/65 PASS + regresi 05/06 PASS. |
 | 08 | 08_integrasi_menu_ranking.md | DONE | `src/app.*`, `src/main.cpp`, `tests/stage08_test.cpp`: menu 11 opsi, CRUD, M1/M2/S=0.50M1+0.50M2, ranking VALID saja, searching, input aman. Uji 75/75 PASS; regresi 04-07 PASS; ASan/UBSan bersih. |
 | 09 | 09_stack_filehandling.md | DONE | `src/stack.*` Stack LIFO manual berkapasitas tetap + overflow; undo ADD/UPDATE/DELETE di menu; CSV escaping/kuot; load transactional menolak baris rusak tanpa mengubah data aktif. Uji 79/79 PASS; regresi 04-08 PASS; ASan/UBSan bersih. |
-| 10 | 10_pengujian.md | DONE | `docs/test_plan.md`, `docs/test_report.md`, `tests/stage10_test.cpp`, log build/test. Clean build PASS; stage10 `checks=189 failures=0` PASS; ASan/UBSan PASS; regresi 04-09 PASS. Web parity NOT RUN (web belum ada). |
-| 11 | 11_validasi_sensitivitas.md | TODO | - |
-| 12 | 12_dokumentasi_demo_audit.md | TODO | - |
+| 10 | 10_pengujian.md | DONE | `docs/test_plan.md`, `docs/test_report.md`, `tests/stage10_test.cpp`, log build/test. Clean build PASS; stage10 `checks=189 failures=0` PASS; ASan/UBSan PASS; regresi 04-09 PASS. Web parity: saat tahap 10 NOT RUN (web belum ada); kini PASS 7/7 di tahap 12. |
+| 11 | 11_validasi_sensitivitas.md | DONE | `tests/stage11_test.cpp` (validator C++17 + rekalkulasi independen + statistik + sensitivitas), `docs/validation_report.md`, `docs/validation_sensitivity.md`, log validasi normal & ASan. `checks=45 failures=0` PASS; M1/M2/S manual mismatch=0; sensitivitas 6 skenario, Spearman 0.9123–0.9720; bobot baseline tidak diubah. |
+| 12 | 12_dokumentasi_demo_audit.md | DONE | `README.md`, `docs/technical_report.md`, `docs/demo_guide.md`, `docs/rps_mapping.md`, `docs/final_audit.md`, `TEST_PARITY.md`, `WEB_DEMO_URL.txt`, demo web `web/` (index/style/app). Build final + semua test PASS (stage04-11 80/26/49/65/75/79/189/45, failures=0; smoke PASS; ASan PASS; parity 7/7 identik). Audit: STL terlarang NONE, secret/data pribadi NONE. Deploy/Pages: NOT RUN, PUBLISH_BLOCKED (menunggu persetujuan). |
 
 ## Detail tahap 01
 - Tanggal: 2026-12-14
@@ -179,3 +179,60 @@
 - Hasil: PASS (79/79 check; sanitizer bersih; regresi 04-08 PASS; menu undo/save/load berjalan).
 - Catatan: `stage09_test`, `stage09_test_asan`, `k02_app` adalah build artifact (tidak di-commit). Undo DELETE menempatkan record kembali di akhir list (urutan posisi asli tidak dijamin).
 - Belum selesai: tahap 10-12 (pengujian formal, validasi/sensitivitas, dokumentasi + demo web/audit).
+
+## Detail tahap 11
+- Tanggal: 2026-12-14
+- File dibuat: `tests/stage11_test.cpp`, `docs/validation_sensitivity.md`, `docs/validation_report.md`, `data/stage11_validation.log`, `data/stage11_validation_asan.log`. File diubah: `PROGRESS.md`.
+- Lingkup validator (`tests/stage11_test.cpp`, C++17):
+  - Membaca CSV mentah terpisah dari loader: header 12 kolom, tepat 30 record, 12 kolom/tipe angka, ID positif & unik, rentang proyek, status enum, `data_origin=SYNTHETIC`/seed 42, 10 kategori, format `<Kategori> Zona-NN` cocok ID.
+  - Konsistensi turunan M2: baseline, energi setelah, potensi (clamp >=0), gap absolut, biaya; dibandingkan dengan field hasil aplikasi.
+  - Rekalkulasi independen M1/M2/S dengan formula manual terpisah (min–maks dihitung ulang dari 30 VALID) lalu dibandingkan dengan `calculateScores`/`showRanking`.
+  - Statistik deskriptif (min, max, mean, median) untuk 6 variabel input + M1/M2/S; frekuensi 10 kategori.
+  - Korelasi Pearson (target–realisasi, daya–baseline, durasi–frekuensi, target–load proxy) ditandai karakteristik sintetis.
+  - Uji normalisasi `max==min` (skor 50), pembagian nol, `INVALID`/`DATA_INCOMPLETE` tidak diskor, ranking hanya VALID, outlier IQR, konsistensi satuan (biaya = kWh_setelah × tarif; frekuensi tidak dikalikan ganda).
+  - Sensitivitas WHAT-IF 6 skenario (BASELINE, EQUAL_INTERNAL, POWER_AND_SAVINGS, DURATION_AND_GAP, MODULE_M1_70, MODULE_M2_70) tanpa mengubah bobot baseline; hitung ulang agregasi, Selection Sort lokal, Spearman, posisi berubah, delta maks, perubahan top-5.
+- Perintah/bukti:
+  - `g++ -std=c++17 -Wall -Wextra -pedantic -Isrc src/candidate.cpp src/linked_list.cpp src/csv_loader.cpp src/scoring.cpp src/algorithms.cpp tests/stage11_test.cpp -o stage11_test` -> PASS (exit 0, tanpa warning).
+  - `./stage11_test > data/stage11_validation.log 2>&1` -> PASS, `SUMMARY checks=45 failures=0 -> PASS`, exit 0.
+  - Compile+run `-fsanitize=address,undefined` -> PASS, `SUMMARY checks=45 failures=0`, tanpa leak/UB.
+  - Cek larangan `std::sort|std::find|std::list|std::stack|std::max|<algorithm>|<list>|<stack>` di `tests/stage11_test.cpp` -> tidak ditemukan.
+  - Regresi `./stage10_test` -> PASS (`checks=189 failures=0`).
+- Hasil aktual:
+  - Struktur/tipe/rentang/kategori/status: seluruhnya PASS; loader aplikasi `loaded=30 skipped=0`.
+  - Turunan M2: 30/30 diperiksa, mismatch=0.
+  - Rekalkulasi independen M1/M2/S: 30/30 cocok, mismatch=0, selisih maksimum `0.000000000000`.
+  - Statistik: M1 mean 82.4978 (min 24.3478, max 95.8284); M2 mean 57.4200 (min 29.6347, max 67.2202); S mean 69.9589 (min 44.0360, max 77.5007).
+  - Korelasi: target–realisasi 0.0125 (sangat lemah, positif), daya–baseline 0.9772, durasi–frekuensi -0.0868, target–load proxy 0.3556. Dicatat sebagai karakteristik sintetis, bukan bukti kausal.
+  - Outlier daya IQR: Q1=83.3, Q3=409.3, IQR=326.0, terdeteksi ID 29 (5000 W, disengaja).
+  - Sensitivitas: ranking BASELINE identik aplikasi; Spearman 0.9123–0.9720; ID 30 selalu peringkat 1; MODULE_M2_70 paling sensitif (delta maks 8; ID 23/24 masuk top-5, ID 9/10 keluar). Bobot baseline tidak diubah.
+- Hasil: PASS (45/45 check; sanitizer bersih).
+- Catatan: `stage11_test` dan `stage11_test_asan` adalah build artifact (tidak di-commit). File `docs/validation_report.md` dibuat untuk memenuhi tugas validator/statistik; `docs/validation_sensitivity.md` memuat detail lengkap termasuk sensitivitas.
+- Ditindaklanjuti: tahap 12 selesai (dokumentasi, demo web, parity, audit); publikasi GitHub Pages masih menunggu persetujuan eksplisit.
+
+## Detail tahap 12
+- Tanggal: 2026-12-14
+- File dibuat/diubah:
+  - `README.md` — dokumentasi utama: fitur, build/run, menu, dataset, formula, struktur, RPS, web demo, bukti uji, troubleshooting, keamanan/publikasi.
+  - `docs/technical_report.md` — laporan teknis: masalah/kebutuhan, IPO, struktur data, formula, generator, 6 materi, implementasi, hasil uji, validasi, keterbatasan.
+  - `docs/demo_guide.md` — skenario demo UAS 8–12 menit dengan urutan menu/input aktual.
+  - `docs/rps_mapping.md` — pemetaan 6 materi RPS ke file/fungsi dan bukti uji.
+  - `docs/final_audit.md` — bukti audit build/test, STL terlarang, secret/data pribadi, free-tier, status publikasi.
+  - `TEST_PARITY.md` — 7 vektor parity (5 skor + 2 status) dengan nilai aktual.
+  - `WEB_DEMO_URL.txt` — `NOT VERIFIED`, deploy `NOT RUN`, alasan belum publikasi; tanpa URL palsu.
+  - `web/index.html`, `web/style.css`, `web/app.js` — demo web statis (dataset tertanam, validasi, M1/M2/S, Selection Sort manual, search, tambah record); tanpa CDN/network/backend.
+  - `tests/stage12_parity.cpp`, `tools/parity_check.mjs` — pembangkit output parity C++ dan web.
+  - `docs/test_report.md` — baris web parity diubah menjadi PASS 7/7 vektor; catatan deploy NOT RUN.
+  - `PROGRESS.md` — status umum, baris tahap 12, dan detail ini.
+- Perintah/bukti:
+  - Build final semua target: `data/stage12_final_build.log` -> seluruh exit 0 tanpa warning.
+  - Test final: `data/stage12_final_tests.log` -> stage04 80/0, 05 26/0, 06 49/0, 07 65/0, 08 75/0, 09 79/0, 10 189/0, 11 45/0, semua PASS; parity_cpp/web/diff exit 0; smoke exit 0; stage10_asan 189/0; stage11_asan 45/0.
+  - Smoke: `printf '10\n\n5\n6\n7\n1\n17\n8\n11\n' | ./k02_app` -> exit 0, `data/stage12_smoke.log`.
+  - Parity: `./stage12_parity > data/stage12_parity_cpp.log`; `node tools/parity_check.mjs > data/stage12_parity_web.log`; `diff` -> identik.
+  - Audit: `data/stage12_audit.log` -> STL terlarang NONE, web network/sort NONE, secret-like NONE, email/phone NONE; file `.env`/key/credentials tidak ada.
+- Hasil aktual:
+  - Vektor parity identik: ID 1 `84.464142/57.735735/71.099939`; ID 17 `58.670070/67.220177/62.945124`; ID 23 `82.266127/64.139112/73.202619`; ID 29 `24.347826/63.724227/44.036026`; ID 30 `95.000000/60.001333/77.500667`; status `DATA_INCOMPLETE` dan `INVALID` sama.
+  - Binary tracked yang sempat berubah karena rebuild (stage04-07) dikembalikan ke HEAD agar tidak ada perubahan binary tak disengaja; build final tetap tercatat di log.
+- Hasil: PASS untuk dokumentasi/audit/parity/test; deploy web NOT RUN.
+- Status publikasi: PUBLISH_BLOCKED — belum ada persetujuan eksplisit; tidak ada `git push`, perubahan visibility, atau aktivasi GitHub Pages.
+- Belum selesai: publikasi GitHub Pages/URL demo aktif (menunggu persetujuan eksplisit mahasiswa).
+- Verifikasi ulang setelah dokumentasi dibuat: `node tools/parity_check.mjs` vs `./stage12_parity` -> identik; smoke `10→6→11` -> exit 0.

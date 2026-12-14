@@ -48,4 +48,4 @@ Data: `data/dataset_synthetic.csv` (30 record sintetis, seed 42).
 - Call stack: TP19
 - Menu/input aman: TP20, TP24
 - Build/ASan/regresi: TP21-TP23
-- Web parity: TP25 (NOT RUN, web belum ada)
+- Web parity: TP25 (PASS tahap 12: 7/7 vektor identik; lihat `TEST_PARITY.md`; deploy NOT RUN)
